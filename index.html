@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siyabonga Thomo - Digital Business Card</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        overflow: hidden; /* Prevent scrollbars */
+    }
+
+    /* Background Gradient Animation */
+    #particles-js {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(-45deg, #1abc9c, #3498db, #9b59b6, #e74c3c, gold);
+        background-size: 400% 400%;
+        animation: gradientBG 15s ease infinite;
+        z-index: -1;
+    }
+    @keyframes gradientBG {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        padding: 30px;
+        max-width: 400px;
+        text-align: center;
+        transition: transform 0.3s;
+        border: 2px solid gold;
+        animation: glow 2s infinite alternate;
+        box-shadow: 0 0 20px rgba(0,0,0,0.4);
+        z-index: 1;
+    }
+    @keyframes glow {
+        from { box-shadow: 0 0 10px gold; }
+        to { box-shadow: 0 0 25px gold; }
+    }
+    .card:hover { transform: scale(1.03); }
+
+    .logo {
+        width: 100px;
+        height: 100px;
+        object-fit: contain;
+        margin-bottom: 15px;
+        animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+    }
+
+    h1 { font-size: 1.8rem; margin-bottom: 5px; }
+    p { color: #333; margin-bottom: 15px; font-style: italic; }
+
+    .btn {
+        display: inline-block;
+        padding: 10px 20px;
+        margin: 8px 5px;
+        border-radius: 50px;
+        font-weight: bold;
+        color: white;
+        text-decoration: none;
+        transition: 0.3s;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    }
+    .btn:hover { transform: translateY(-3px) scale(1.05); filter: brightness(1.2); }
+
+    .btn-whatsapp { background: #25D366; }
+    .btn-email { background: #3498db; }
+    .btn-phone { background: #e67e22; }
+    .btn-vcard { background: gold; color: black; }
+
+    .work-gallery {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 20px;
+    }
+    .work-gallery img {
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 10px;
+        border: 2px solid #333;
+        transition: transform 0.3s, box-shadow 0.3s;
+        cursor: pointer;
+    }
+    .work-gallery img:hover {
+        transform: scale(1.1) rotate(2deg);
+        box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    }
+
+    @media (max-width: 450px) {
+        .btn { display: block; margin: 8px auto; width: 80%; }
+        .work-gallery img { width: 80px; height: 80px; }
+    }
+</style>
+</head>
+<body>
+
+<!-- Particle Background -->
+<div id="particles-js"></div>
+
+<div class="card">
+    <img src="logo.png" alt="Logo" class="logo">
+    <h1>Siyabonga Thomo</h1>
+    <p>Web & App Developer | Designer</p>
+
+    <a href="https://wa.me/2764122136" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    <a href="mailto:siyabongathomo.tpy@gmail.com" class="btn btn-email"><i class="fas fa-envelope"></i> Email</a>
+    <a href="tel:064122136" class="btn btn-phone"><i class="fas fa-phone"></i> Call</a>
+    <a href="contact.vcf" download class="btn btn-vcard"><i class="fas fa-id-card"></i> Save Contact</a>
+
+    <div class="work-gallery">
+        <img src="project1.jpg" alt="Work 1" onclick="window.open(this.src)">
+        <img src="project2.jpg" alt="Work 2" onclick="window.open(this.src)">
+        <img src="project3.jpg" alt="Work 3" onclick="window.open(this.src)">
+        <img src="project4.jpg" alt="Work 4" onclick="window.open(this.src)">
+    </div>
+</div>
+
+<!-- Particles.js Script -->
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<script>
+particlesJS("particles-js", {
+  "particles": {
+    "number": { "value": 80 },
+    "color": { "value": "#ffffff" },
+    "shape": { "type": "circle" },
+    "opacity": { "value": 0.5 },
+    "size": { "value": 3 },
+    "line_linked": { "enable": true, "distance": 150, "color": "#ffffff", "opacity": 0.4, "width": 1 },
+    "move": { "enable": true, "speed": 3 }
+  },
+  "interactivity": {
+    "detect_on": "canvas",
+    "events": {
+      "onhover": { "enable": true, "mode": "grab" },
+      "onclick": { "enable": true, "mode": "push" }
+    },
+    "modes": {
+      "grab": { "distance": 200, "line_linked": { "opacity": 0.6 } },
+      "push": { "particles_nb": 4 }
+    }
+  },
+  "retina_detect": true
+});
+</script>
+
+</body>
+</html>
